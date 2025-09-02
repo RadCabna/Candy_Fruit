@@ -90,7 +90,7 @@ class AppDelegate: NSObject, URLSessionDelegate {
                             return
                         }
                         if let finalURL = String(data: newData, encoding: .utf8) {
-                            if !finalURL.contains("PILEG") {
+                            if !finalURL.contains("SCORED") {
                                 UserDefaults.standard.set(finalURL, forKey: "finalURL")
                                 print(finalURL)
                                 self.validationIsOn = true
