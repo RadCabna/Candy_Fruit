@@ -8,8 +8,40 @@
 import SwiftUI
 
 struct Backgrounds: View {
+    var backgroundNumber = 1
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        GeometryReader { geometry in
+            let height = geometry.size.height
+            let width = geometry.size.width
+            let isLandscape = width > height
+            if isLandscape {
+                Image(whatBG())
+                    .resizable()
+                    .frame(width: height*1.2, height: width)
+                    .rotationEffect(Angle(degrees: -90))
+                    .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
+            } else {
+               
+                Image(whatBG())
+                    .resizable()
+                    .ignoresSafeArea()
+                    .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
+                    
+            }
+        }
+    }
+    
+    func whatBG() -> String{
+        switch backgroundNumber {
+        case 1:
+            return "backGround1"
+        case 2:
+            return "backGround2"
+        case 3:
+            return "backGround3"
+        default:
+            return "backGround1"
+        }
     }
 }
 

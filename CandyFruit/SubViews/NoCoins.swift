@@ -1,18 +1,27 @@
-//
-//  NoCoins.swift
-//  CandyFruit
-//
-//  Created by Алкександр Степанов on 30.08.2025.
-//
+
 
 import SwiftUI
 
 struct NoCoins: View {
+    @Binding var showNoCoins: Bool
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        ZStack {
+            Image(.noCoinsFrame)
+                .resizable()
+                .scaledToFit()
+                .frame(height: screenHeight*0.4)
+            Image(.okayButton)
+                .resizable()
+                .scaledToFit()
+                .frame(height: screenHeight*0.085)
+                .offset(y: screenHeight*0.125)
+                .onTapGesture {
+                    showNoCoins.toggle()
+                }
+        }
     }
 }
 
 #Preview {
-    NoCoins()
+    NoCoins(showNoCoins: .constant(true))
 }
